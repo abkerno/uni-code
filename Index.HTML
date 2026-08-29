@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>SU Student Portal - Transcript</title>
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --blue: #174e75;
+      --dark-blue: #1f567a;
+      --orange: #ff8500;
+      --light-bg: #eeeeee;
+      --white: #ffffff;
+      --border: #cccccc;
+      --text: #202020;
+    }
+
+    body {
+      font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+      background: var(--light-bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    /* ================= HEADER ================= */
+
+    .top-line {
+      height: 6px;
+      background: linear-gradient(to right,
+          var(--orange) 0 25%,
+          var(--blue) 25% 100%);
+    }
+
+    .header {
+      height: 105px;
+      background: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 6.2%;
+      border-bottom: 1px solid #ccc;
+    }
+
+    .logo {
+      font-size: 90px;
+      line-height: 1;
+      font-weight: 800;
+      color: #285a7d;
+      letter-spacing: -8px;
+    }
+
+    .user-area {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .user-info {
+      text-align: left;
+      line-height: 1.4;
+    }
+
+    .user-info .name {
+      color: #214f73;
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .user-info .status {
+      color: var(--orange);
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .logout {
+      text-align: center;
+      color: #164b70;
+      font-weight: 600;
+      font-size: 13px;
+    }
+
+    .profile-circle {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: #2ba8ed;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 26px;
+    }
+
+    .logout-text {
+      margin-top: 5px;
+    }
+
+    /* ================= NAV ================= */
+
+    .nav-wrapper {
+      background: #ddd;
+      min-height: 95px;
+      padding: 18px 6.2%;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.08);
+    }
+
+    .nav {
+      display: flex;
+      gap: 8px;
+      align-items: stretch;
+    }
+
+    .nav-item {
+      height: 68px;
+      min-width: 86px;
+      padding: 7px 17px;
+      background: #fff;
+      border: 2px solid var(--orange);
+      border-radius: 9px;
+      color: #164f75;
+      text-decoration: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      font-size: 14px;
+      font-weight: 700;
+      transition: 0.2s ease;
+    }
+
+    .nav-item i {
+      color: var(--orange);
+      font-size: 13px;
+    }
+
+    .nav-item:hover {
+      transform: translateY(-2px);
+    }
+
+    .nav-item.active {
+      background: #15517a;
+      color: white;
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .1);
+    }
+
+    .nav-item.active i {
+      color: var(--orange);
+    }
+
+    .help {
+      position: absolute;
+      right: 6.7%;
+      top: 294px;
+      background: var(--orange);
+      color: #fff;
+      border-radius: 4px;
+      border: 1px solid #db7100;
+      padding: 7px 11px;
+      font-size: 14px;
+    }
+
+    .help i {
+      background: white;
+      color: var(--orange);
+      padding: 2px 4px;
+      margin-right: 5px;
+      border-radius: 2px;
+    }
+
+    /* ================= MAIN ================= */
+
+    .main {
+      width: 86%;
+      margin: 115px auto 20px;
+    }
+
+    .page-title {
+      font-size: 22px;
+      color: #295a7e;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 0 0 10px;
+      border-bottom: 1px dashed #888;
+      margin-bottom: 16px;
+    }
+
+    .page-title i {
+      font-size: 21px;
+    }
+
+    /* ================= CARDS ================= */
+
+    .card {
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.12);
+      margin-bottom: 16px;
+      overflow: hidden;
+    }
+
+    .card-header {
+      height: 40px;
+      width: 50%;
+      min-width: 390px;
+      background: #285d7f;
+      color: white;
+      display: flex;
+      align-items: center;
+      padding: 0 18px;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .student-data {
+      padding: 21px 18px 30px;
+      display: grid;
+      grid-template-columns: 1.05fr 1.05fr 1.05fr 1.05fr;
+      gap: 10px 24px;
+    }
+
+    .data-field {
+      height: 28px;
+      border: 1px solid #c8c8c8;
+      display: flex;
+      align-items: center;
+      padding: 0 9px;
+      font-size: 13px;
+      background: #fafafa;
+    }
+
+    .label {
+      font-weight: 700;
+      color: #174e75;
+    }
+
+    .value {
+      color: var(--orange);
+      font-weight: 700;
+      margin-left: auto;
+    }
+
+    /* ================= FILTERS ================= */
+
+    .filters {
+      background: #d3d3d3;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 26px;
+      padding: 10px;
+      margin-bottom: 8px;
+    }
+
+    .select-wrap {
+      position: relative;
+    }
+
+    select {
+      width: 100%;
+      height: 31px;
+      border: 1px solid #ccc;
+      background: #fff;
+      color: #333;
+      border-radius: 3px;
+      padding: 0 10px;
+      font-size: 13px;
+    }
+
+    /* ================= TRANSCRIPT ================= */
+
+    .transcript-body {
+      padding: 30px 17px 48px;
+    }
+
+    table {
+      border-collapse: collapse;
+      width: 100%;
+    }
+
+    th {
+      background: #e5e9ed;
+      color: #37414a;
+      font-size: 12px;
+      font-weight: 700;
+      text-align: left;
+      padding: 12px 11px;
+      border-right: 1px solid #d2d7dc;
+    }
+
+    td {
+      padding: 12px 11px;
+      font-size: 13px;
+      border: 1px solid #e0e3e6;
+      background: white;
+    }
+
+    .summary-table {
+      margin-top: 13px;
+    }
+
+    .summary-table th {
+      text-align: center;
+    }
+
+    .summary-table td {
+      text-align: center;
+      background: #e6eaee;
+    }
+
+    .summary-table .term-label,
+    .summary-table .cum-label {
+      background: #285d7f;
+      color: white;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    /* ================= NOTICE ================= */
+
+    .notice {
+      background: #fff3c9;
+      border: 1px solid #f4dda4;
+      padding: 17px 18px;
+      margin-top: 16px;
+      color: #4e4e4e;
+      font-size: 13px;
+      line-height: 1.7;
+    }
+
+    .notice .arabic {
+      direction: rtl;
+      text-align: right;
+      margin-bottom: 10px;
+      color: #8a6500;
+    }
+
+    .notice a {
+      color: #0074c7;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    /* ================= FOOTER ================= */
+
+    footer {
+      height: 45px;
+      background: #1e1e1e;
+      color: #aaa;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 9px;
+      margin-top: 15px;
+    }
+
+    footer span {
+      color: #00a2e9;
+    }
+
+    /* ================= RESPONSIVE ================= */
+
+    @media (max-width: 1100px) {
+
+      .header {
+        padding: 0 3%;
+      }
+
+      .nav-wrapper {
+        padding: 16px 3%;
+        overflow-x: auto;
+      }
+
+      .nav {
+        width: max-content;
+      }
+
+      .main {
+        width: 94%;
+      }
+
+      .help {
+        right: 3%;
+      }
+
+      .student-data {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .card-header {
+        width: 55%;
+      }
+    }
+
+    @media (max-width: 700px) {
+
+      .header {
+        height: 85px;
+      }
+
+      .logo {
+        font-size: 65px;
+      }
+
+      .user-info {
+        display: none;
+      }
+
+      .nav-item {
+        min-width: 80px;
+        padding: 6px 10px;
+      }
+
+      .main {
+        margin-top: 90px;
+      }
+
+      .student-data {
+        grid-template-columns: 1fr;
+      }
+
+      .filters {
+        grid-template-columns: 1fr;
+        gap: 8px;
+      }
+
+      .card-header {
+        width: 100%;
+        min-width: 0;
+      }
+
+      .transcript-body {
+        overflow-x: auto;
+      }
+
+      table {
+        min-width: 650px;
+      }
+
+      .help {
+        display: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- TOP LINE -->
+  <div class="top-line"></div>
+
+  <!-- HEADER -->
+  <header class="header">
+
+    <div class="logo">SU</div>
+
+    <div class="user-area">
+
+      <div class="user-info">
+        <div class="name">abdelrahman rohaiem</div>
+        <div class="status">Logged in As Student</div>
+      </div>
+
+      <div>
+        <div class="profile-circle">
+          <i class="fa-solid fa-user-tie"></i>
+        </div>
+        <div class="logout">Logout</div>
+      </div>
+
+    </div>
+
+  </header>
+
+  <!-- NAVIGATION -->
+  <div class="nav-wrapper">
+
+    <nav class="nav">
+
+      <a class="nav-item" href="#">
+        <i class="fa-solid fa-house"></i>
+        <span>Home</span>
+      </a>
+
+      <a class="nav-item" href="#">
+        <i class="fa-solid fa-user"></i>
+        <span>Profile</span>
+      </a>
+
+      <a class="nav-item" href="#">
+        <i class="fa-solid fa-file-lines"></i>
+        <span>Registration</span>
+      </a>
+
+      <a class="nav-item" href="#">
+        <i class="fa-solid fa-calendar-days"></i>
+        <span>Schedule</span>
+      </a>
+
+      <a class="nav-item active" href="#">
+        <i class="fa-solid fa-file-arrow-down"></i>
+        <span>Transcript</span>
+      </a>
+
+      <a class="nav-item" href="#">
+        <i class="fa-solid fa-file-invoice"></i>
+        <span>Grading</span>
+      </a>
+
+      <a class="nav-item" href="#">
+        <i class="fa-solid fa-id-card"></i>
+        <span>Warnings</span>
+      </a>
+
+      <a class="nav-item" href="#">
+        <i class="fa-solid fa-table-list"></i>
+        <span>Attendance</span>
+      </a>
+
+      <a class="nav-item" href="#">
+        <i class="fa-solid fa-id-card-clip"></i>
+        <span>Military</span>
+      </a>
+
+      <a class="nav-item" href="#">
+        <i class="fa-solid fa-calendar-days"></i>
+        <span>Exam Schedule</span>
+      </a>
+
+    </nav>
+
+  </div>
+
+  <!-- HELP -->
+  <div class="help">
+    <i class="fa-solid fa-question"></i>
+    Help
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <main class="main">
+
+    <h1 class="page-title">
+      <i class="fa-regular fa-file-lines"></i>
+      Transcript
+    </h1>
+
+    <!-- STUDENT DATA -->
+    <section class="card">
+
+      <div class="card-header">
+        Student Data
+      </div>
+
+      <div class="student-data">
+
+        <div class="data-field">
+          <span class="label">Student Name</span>
+        </div>
+
+        <div class="data-field">
+          <span class="value">abdelrahman yaser abdelrahim</span>
+        </div>
+
+        <div class="data-field">
+          <span class="label">Year/Term</span>
+        </div>
+
+        <div class="data-field">
+          <span class="value">2026</span>
+        </div>
+
+        <div class="data-field">
+          <span class="label">CGPA</span>
+        </div>
+
+        <div class="data-field">
+          <span class="value">2.311</span>
+        </div>
+
+        <div class="data-field">
+          <span class="label">Faculty Name</span>
+        </div>
+
+        <div class="data-field">
+          <span class="value">Faculty of Pharmacy</span>
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- FILTERS -->
+    <div class="filters">
+
+      <div class="select-wrap">
+        <select>
+          <option>Choose Year</option>
+          <option>2026</option>
+          <option>2025</option>
+          <option>2024</option>
+        </select>
+      </div>
+
+      <div class="select-wrap">
+        <select>
+          <option>Choose Semester</option>
+          <option>First Semester</option>
+          <option>Second Semester</option>
+          <option>Summer Semester</option>
+        </select>
+      </div>
+
+    </div>
+
+    <!-- STUDENT TRANSCRIPT -->
+    <section class="card">
+
+      <div class="card-header">
+        Student Transcript
+      </div>
+
+      <div class="transcript-body">
+
+        <table>
+
+          <thead>
+            <tr>
+              <th>Course Code</th>
+              <th>CourseName EN</th>
+              <th>GradeName</th>
+              <th>CreditHours</th>
+              <th>Quality Points</th>
+            </tr>
+          </thead>
+
+          <tbody>
+
+            <tr>
+              <td>PC 609</td>
+              <td>Medicinal Chemistry II</td>
+              <td>B</td>
+              <td>3</td>
+              <td>9</td>
+            </tr>
+
+            <tr>
+              <td>PB 703</td>
+              <td>Clinical Biochemistry</td>
+              <td>C</td>
+              <td>3</td>
+              <td>7.2</td>
+            </tr>
+
+            <tr>
+              <td>PO 603</td>
+              <td>Pharmacology II</td>
+              <td>D</td>
+              <td>3</td>
+              <td>6
+              </td>
+            </tr>
+
+          </tbody>
+
+        </table>
+
+        <!-- SUMMARY -->
+        <table class="summary-table">
+
+          <thead>
+            <tr>
+              <th></th>
+              <th>CreditHours</th>
+              <th>Earned</th>
+              <th>QPoints</th>
+            </tr>
+          </thead>
+
+          <tbody>
+
+            <tr>
+              <td class="term-label">Term</td>
+              <td>9</td>
+              <td>6</td>
+              <td>22.2</td>
+            </tr>
+
+            <tr>
+              <td class="cum-label">Cum</td>
+              <td>9</td>
+              <td>87</td>
+              <td>205.2</td>
+            </tr>
+
+          </tbody>
+
+        </table>
+
+      </div>
+
+    </section>
+
+    <!-- NOTICE -->
+    <div class="notice">
+
+      <div class="arabic">
+        تقدم طلبات إعادة فحص نتيجة الامتحان في مقرر أو أكثر في الفترة من السبت
+        29 أغسطس وحتى الاثنين 31 أغسطس 2026 من خلال الرابط التالي
+      </div>
+
+      <div>
+        Requests to re-examine the exam results in one or more courses during
+        the period from Saturday, August 29 to Tuesday, August 31, 2026 are
+        submitted through the following
+      </div>
+
+      <div>
+        <a href="#">SUFACILITIES.SU.EDU.EG</a>
+      </div>
+
+    </div>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    UNIcode Portal @Copyright All Right Reserved 2020
+    <span>&nbsp; Odyssey Technology</span>
+  </footer>
+
+</body>
+
+</html>
